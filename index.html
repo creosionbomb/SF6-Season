@@ -121,30 +121,39 @@
 
   <!-- Sticky Top Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-charcoal/85 border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div>
-        <h1 class="font-arcade text-2xl sm:text-3xl font-bold tracking-wider uppercase leading-none flex items-center gap-2">
-          <span class="inline-block w-2.5 h-6 rounded-sm bg-gradient-to-b from-neonCyan to-neonMagenta"></span>
-          Street Fighter 6 <span class="text-neonCyan">Season</span>
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="min-w-0">
+        <h1 class="font-arcade text-xl sm:text-3xl font-bold tracking-wider uppercase leading-none flex items-center gap-2">
+          <span class="inline-block w-2 h-5 sm:w-2.5 sm:h-6 rounded-sm bg-gradient-to-b from-neonCyan to-neonMagenta shrink-0"></span>
+          <span class="truncate">Street Fighter 6 <span class="text-neonCyan">Season</span></span>
         </h1>
-        <p class="text-[11px] text-slate-400 tracking-wide mt-0.5 uppercase">32-Fighter Active Cap Manager</p>
+        <p class="text-[10px] sm:text-[11px] text-slate-400 tracking-wide mt-0.5 uppercase">32-Fighter Active Cap &bull; 60-Year League</p>
       </div>
 
-      <!-- Status Pills -->
-      <div class="flex items-center gap-2">
-        <div id="activeCounterPill" class="px-2.5 py-1.5 rounded-lg bg-neonCyan/10 border border-neonCyan/30 text-neonCyan text-xs font-bold tracking-wide flex items-center gap-1.5">
+      <!-- Status Pills & Backup Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="activeCounterPill" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-neonCyan/10 border border-neonCyan/30 text-neonCyan text-[11px] sm:text-xs font-bold tracking-wide flex items-center gap-1.5 whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-pulse"></span>
           <span id="activeCountText">32 / 32 ACTIVE</span>
         </div>
-        <div id="reserveCounterPill" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-neonMagenta/10 border border-neonMagenta/30 text-neonMagenta text-xs font-bold tracking-wide items-center gap-1.5">
+        <div id="reserveCounterPill" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-neonMagenta/10 border border-neonMagenta/30 text-neonMagenta text-xs font-bold tracking-wide items-center gap-1.5 whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-neonMagenta"></span>
           <span id="reserveCountText">2 RESERVE</span>
         </div>
+        <button onclick="exportLeagueData()" title="Export 60-Year League Backup (JSON)" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 text-slate-300 hover:text-neonCyan transition flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span class="hidden md:inline">Export</span>
+        </button>
+        <label title="Import League Backup (JSON)" class="cursor-pointer p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 text-slate-300 hover:text-neonMagenta transition flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12"/></svg>
+          <span class="hidden md:inline">Import</span>
+          <input type="file" accept="application/json,.json" onchange="importLeagueData(event)" class="hidden" />
+        </label>
       </div>
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="max-w-5xl mx-auto px-4 grid grid-cols-4 sm:grid-cols-8 gap-2 pb-2.5">
+    <div class="max-w-5xl mx-auto px-4 grid grid-cols-3 sm:grid-cols-9 gap-2 pb-2.5">
       <button id="mainNavRoster" onclick="setMainView('roster')" class="w-full py-2 px-2 rounded-lg text-xs sm:text-sm font-bold tracking-wide transition-all border border-neonCyan/60 bg-neonCyan/15 text-neonCyan flex items-center justify-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         Roster
@@ -172,6 +181,10 @@
       <button id="mainNavStats" onclick="setMainView('stats')" class="w-full py-2 px-2 rounded-lg text-xs sm:text-sm font-bold tracking-wide transition-all border border-white/10 bg-surface text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
         Stats
+      </button>
+      <button id="mainNavRankings" onclick="setMainView('rankings')" class="w-full py-2 px-2 rounded-lg text-xs sm:text-sm font-bold tracking-wide transition-all border border-white/10 bg-surface text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h4v11H3zM10 3h4v18h-4zM17 13h4v8h-4z"/></svg>
+        Rankings
       </button>
       <button id="mainNavChamps" onclick="setMainView('champs')" class="w-full py-2 px-2 rounded-lg text-xs sm:text-sm font-bold tracking-wide transition-all border border-neonAmber/40 bg-neonAmber/10 text-neonAmber hover:bg-neonAmber/20 flex items-center justify-center gap-1.5">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
@@ -319,18 +332,7 @@
           <div class="flex items-center gap-1.5 bg-charcoal border border-white/10 rounded-xl px-2.5 py-1.5">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Season</span>
             <select id="seasonYearSelect" onchange="changeSeasonYear(this.value)" class="bg-transparent text-xs font-bold text-neonCyan focus:outline-none">
-              <option value="0" class="bg-charcoal">Year 1</option>
-              <option value="1" class="bg-charcoal">Year 2</option>
-              <option value="2" class="bg-charcoal">Year 3</option>
-              <option value="3" class="bg-charcoal">Year 4</option>
-              <option value="4" class="bg-charcoal">Year 5</option>
-              <option value="5" class="bg-charcoal">Year 6</option>
-              <option value="6" class="bg-charcoal">Year 7</option>
-              <option value="7" class="bg-charcoal">Year 8</option>
-              <option value="8" class="bg-charcoal">Year 9</option>
-              <option value="9" class="bg-charcoal">Year 10</option>
-              <option value="10" class="bg-charcoal">Year 11</option>
-              <option value="11" class="bg-charcoal">Year 12</option>
+              <!-- Populated dynamically for Years 1-60 -->
             </select>
           </div>
           <button onclick="confirmGenerateSchedule()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-neonAmber to-orange-500 hover:brightness-110 active:scale-[0.98] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-neonAmber/20 transition flex items-center gap-1.5">
@@ -499,7 +501,7 @@
             All-Time Career Stats &amp; Matchups
           </h2>
           <p class="text-[11px] text-slate-400 mt-0.5">
-            Cumulative W-L-D, Titles, Playoff Appearances &amp; Head-to-Head Records across Years 1–12
+            Cumulative W-L-D, Titles, Playoff Appearances &amp; Head-to-Head Records across Years 1–60
           </p>
         </div>
         <div class="flex gap-1.5 bg-charcoal p-1 rounded-xl border border-white/10 shrink-0">
@@ -523,6 +525,33 @@
       </div>
     </div>
 
+    <!-- ==================== RANKINGS VIEW ==================== -->
+    <div id="rankingsView" class="hidden">
+      <div class="rounded-2xl bg-surface border border-white/10 p-3.5 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-arcade text-xl font-bold uppercase tracking-wider text-white flex items-center gap-2">
+            <span class="w-2 h-5 rounded-sm bg-gradient-to-b from-neonCyan to-neonAmber"></span>
+            Fighter Rankings
+          </h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            Tap any column header to sort by Wins, Set Wins, Win %, Set Win %, 2-0 Sweeps, SOS, SOV &amp; Titles
+          </p>
+        </div>
+        <div class="flex gap-1.5 bg-charcoal p-1 rounded-xl border border-white/10 shrink-0">
+          <button id="rankingsModeYearly" onclick="setRankingsMode('yearly')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition bg-neonCyan text-black">
+            Yearly (Y<span id="rankingsYearNum">1</span>)
+          </button>
+          <button id="rankingsModeCareer" onclick="setRankingsMode('career')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition text-slate-400 hover:text-white">
+            Career
+          </button>
+        </div>
+      </div>
+
+      <div id="rankingsContainer" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
     <!-- ==================== CHAMPS VIEW ==================== -->
     <div id="champsView" class="hidden">
       <!-- Decorative Trophy Banner -->
@@ -537,7 +566,7 @@
         </h2>
         <div class="flex items-center justify-center gap-2 mt-2">
           <span class="h-px w-10 bg-gradient-to-r from-transparent to-neonAmber/60"></span>
-          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-200/80">Hall of Champions &bull; Years 1–12</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-200/80">Hall of Champions &bull; Years 1–60</span>
           <span class="h-px w-10 bg-gradient-to-l from-transparent to-neonAmber/60"></span>
         </div>
       </div>
@@ -725,6 +754,7 @@
 
   <script>
     const STORAGE_KEY = 'sf6_roster_manager_v1';
+    const TOTAL_YEARS = 60; // 5 full 12-year scheduling loops
 
     const DEFAULT_ROSTER = [
       // Launch (18)
@@ -811,16 +841,19 @@
       confFilter: 'ALL', // 'ALL' | 'Hado' | 'Shadowloo'
       divSheetFighterId: null,
       divSheetMode: 'move', // 'move' | 'swap'
-      seasonYear: 0, // 0, 1, 2 (rotates paired divisions)
+      seasonYear: 0, // 0..59 (5 full 12-year cycles)
       scheduleMatches: [], // Array of generated match objects for active year
-      schedulesByYear: {}, // { 0: [...], 1: [...], 2: [...] }
+      schedulesByYear: {}, // { 0: [...], ... }
       scheduleMode: 'week', // 'week' | 'fighter' | 'matrix'
       scheduleWeek: 1,
       scheduleFighterId: null,
       playoffResults: {}, // { matchKey: { aScore, bScore } } for active year
-      playoffsByYear: {}, // { 0: {...}, 1: {...}, 2: {...} }
+      playoffsByYear: {}, // { 0: {...}, ... }
       statsMode: 'career', // 'career' | 'h2h'
       statsFighterId: null,
+      rankingsMode: 'yearly', // 'yearly' | 'career'
+      rankingsSort: 'pct',
+      rankingsDir: 'desc',
     };
 
     // Distribute active fighters evenly across Hado & Shadowloo (North/South/East/West)
@@ -840,7 +873,6 @@
           }
         }
       }
-      // Clear any remaining active overflow if any, and ensure reserve fighters have no slot
       for (; idx < pool.length; idx++) {
         pool[idx].conference = null;
         pool[idx].division = null;
@@ -966,13 +998,11 @@
       );
     };
 
-    // Reorder fighters inside each division in state.roster to match final standings of a given schedule array
     function reseedDivisionsFromMatches(matchesArray) {
       if (!Array.isArray(matchesArray) || matchesArray.length === 0) return false;
       const prevMatches = state.scheduleMatches;
       state.scheduleMatches = matchesArray;
 
-      // Build base records map
       const recMap = {};
       for (const f of state.roster) {
         if (f.status === 'active') {
@@ -1017,7 +1047,6 @@
         }
       }
 
-      // Include any unassigned active fighters and all reserve fighters at the end
       const placedIds = new Set(reorderedActive.map(f => f.id));
       const remaining = state.roster.filter(f => !placedIds.has(f.id));
       state.roster = [...reorderedActive, ...remaining];
@@ -1161,7 +1190,6 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) {
-            // Migrate legacy single-season array into Year 1
             state.schedulesByYear = { 0: parsed };
             state.scheduleMatches = parsed;
           } else if (parsed && typeof parsed === 'object') {
@@ -1256,14 +1284,12 @@
     // ==================== TIEBREAKER ENGINE ====================
     function pctNum(w, l, d) {
       const t = w + l + d;
-      if (t === 0) return -0.001; // 0-0 ranks ahead of 0-1, 0-2, etc.
+      if (t === 0) return -0.001;
       const pct = (w + d * 0.5) / t;
-      // Slightly penalize more losses when win % is exactly 0 so 0-0 > 0-1 > 0-2
       if (pct === 0 && l > 0) return -0.001 - l * 0.0001;
       return pct;
     }
 
-    // Deterministic coin toss fallback so standings stay stable between renders
     function coinTossCompare(idA, idB) {
       const hash = (str) => {
         let h = 2166136261;
@@ -1295,7 +1321,6 @@
     }
 
     function getHeadToHeadSweep(tiedIds) {
-      // Returns winnerId if one beat all others, loserId if one lost to all others, else null
       for (const id of tiedIds) {
         const others = tiedIds.filter(x => x !== id);
         let beatAll = true;
@@ -1349,7 +1374,6 @@
     }
 
     function sortDivisionWithTiebreakers(items) {
-      // Group by overall W-L-D % first
       const byPct = new Map();
       for (const it of items) {
         const key = pctNum(it.rec.w, it.rec.l, it.rec.d).toFixed(6);
@@ -1370,42 +1394,34 @@
         const commonSet = getCommonOpponents(tiedIds);
 
         group.sort((a, b) => {
-          // 1. Head-to-head
           const h2hA = getHeadToHeadPct(a.fighter.id, tiedIds);
           const h2hB = getHeadToHeadPct(b.fighter.id, tiedIds);
           if (h2hB !== h2hA) return h2hB - h2hA;
 
-          // 2. Division record
           const divA = pctNum(a.rec.divW, a.rec.divL, a.rec.divD);
           const divB = pctNum(b.rec.divW, b.rec.divL, b.rec.divD);
           if (divB !== divA) return divB - divA;
 
-          // 3. Common games
           const comA = getCommonGamesRecord(a.fighter.id, commonSet).pct;
           const comB = getCommonGamesRecord(b.fighter.id, commonSet).pct;
           if (comB !== comA) return comB - comA;
 
-          // 4. Conference record
           const confA = pctNum(a.rec.confW, a.rec.confL, a.rec.confD);
           const confB = pctNum(b.rec.confW, b.rec.confL, b.rec.confD);
           if (confB !== confA) return confB - confA;
 
-          // 5. Strength of victory
           const sovA = a.adv.sov === '.000' ? 0 : Number(a.adv.sov);
           const sovB = b.adv.sov === '.000' ? 0 : Number(b.adv.sov);
           if (sovB !== sovA) return sovB - sovA;
 
-          // 6. Strength of schedule
           const sosA = a.adv.sos === '.000' ? 0 : Number(a.adv.sos);
           const sosB = b.adv.sos === '.000' ? 0 : Number(b.adv.sos);
           if (sosB !== sosA) return sosB - sosA;
 
-          // 7. Set record
           const setA = pctNum(a.rec.setW, a.rec.setL, a.rec.setD);
           const setB = pctNum(b.rec.setW, b.rec.setL, b.rec.setD);
           if (setB !== setA) return setB - setA;
 
-          // 8. Coin toss
           return coinTossCompare(a.fighter.id, b.fighter.id);
         });
         result.push(...group);
@@ -1414,7 +1430,6 @@
     }
 
     function breakWildCardTie(items) {
-      // Used when ranking tied teams from different divisions
       if (items.length <= 1) return items;
       if (items.length === 2) {
         const [a, b] = items;
@@ -1446,11 +1461,9 @@
         const setB = pctNum(b.rec.setW, b.rec.setL, b.rec.setD);
         if (setB !== setA) return setB > setA ? [b, a] : [a, b];
 
-        // 7. Coin toss
         return coinTossCompare(a.fighter.id, b.fighter.id) <= 0 ? [a, b] : [b, a];
       }
 
-      // 3+ teams: 1. Division cut first (leave highest-ranked per division)
       const byDiv = new Map();
       for (const it of items) {
         const d = it.fighter.division;
@@ -1463,7 +1476,6 @@
         survivors.push(ranked[0]);
       }
 
-      // 2. Head-to-head sweep check
       const sweep = getHeadToHeadSweep(survivors.map(s => s.fighter.id));
       if (sweep && sweep.winner) {
         const wItem = survivors.find(s => s.fighter.id === sweep.winner);
@@ -1476,7 +1488,6 @@
         return [...breakWildCardTie(rest), lItem];
       }
 
-      // 3. Remaining criteria: Conference, Common (min 4), SOV, SOS, Set record
       const tiedIds = survivors.map(s => s.fighter.id);
       const commonSet = getCommonOpponents(tiedIds);
       return [...survivors].sort((a, b) => {
@@ -1500,7 +1511,6 @@
         const setB = pctNum(b.rec.setW, b.rec.setL, b.rec.setD);
         if (setB !== setA) return setB - setA;
 
-        // 8. Coin toss
         return coinTossCompare(a.fighter.id, b.fighter.id);
       });
     }
@@ -1530,7 +1540,6 @@
       renderSchedule();
     }
 
-    // Update a fighter's Best-of-3 (First to 2) game score or set draws (1-1-1 = Tie, 1-0-1 = A Win, 0-1-1 = B Win)
     function adjustMatchScore(matchId, side, delta) {
       const match = state.scheduleMatches.find(m => m.id === matchId);
       if (!match) return;
@@ -1555,7 +1564,6 @@
       renderSchedule();
     }
 
-    // Quick preset setter for FT2 match cards (2-0, 2-1, 1-0-1, 1-1-1, 0-0-2, 0-1-1, 1-2, 0-2)
     window.setMatchSetScore = function (matchId, aScore, bScore, dScore, outcome) {
       const match = state.scheduleMatches.find(m => m.id === matchId);
       if (!match) return;
@@ -1582,7 +1590,6 @@
       renderSchedule();
     };
 
-    // Randomize all matches in the currently selected week (49% P1 2-0, 49% P2 0-2, 2% Draw 1-1-1)
     function randomizeWeekResults(weekNum) {
       const weekMatches = state.scheduleMatches.filter(m => m.week === weekNum);
       if (weekMatches.length === 0) return;
@@ -1590,20 +1597,11 @@
       for (const m of weekMatches) {
         const roll = Math.random();
         if (roll < 0.49) {
-          m.aScore = 2;
-          m.bScore = 0;
-          m.dScore = 0;
-          m.result = 'A';
+          m.aScore = 2; m.bScore = 0; m.dScore = 0; m.result = 'A';
         } else if (roll < 0.98) {
-          m.aScore = 0;
-          m.bScore = 2;
-          m.dScore = 0;
-          m.result = 'B';
+          m.aScore = 0; m.bScore = 2; m.dScore = 0; m.result = 'B';
         } else {
-          m.aScore = 1;
-          m.bScore = 1;
-          m.dScore = 1;
-          m.result = 'DRAW';
+          m.aScore = 1; m.bScore = 1; m.dScore = 1; m.result = 'DRAW';
         }
       }
 
@@ -1612,27 +1610,17 @@
       renderSchedule();
     }
 
-    // Randomize every match in the entire season (49% P1 2-0, 49% P2 0-2, 2% Draw 1-1-1)
     function randomizeWholeSeason() {
       if (state.scheduleMatches.length === 0) return;
 
       for (const m of state.scheduleMatches) {
         const roll = Math.random();
         if (roll < 0.49) {
-          m.aScore = 2;
-          m.bScore = 0;
-          m.dScore = 0;
-          m.result = 'A';
+          m.aScore = 2; m.bScore = 0; m.dScore = 0; m.result = 'A';
         } else if (roll < 0.98) {
-          m.aScore = 0;
-          m.bScore = 2;
-          m.dScore = 0;
-          m.result = 'B';
+          m.aScore = 0; m.bScore = 2; m.dScore = 0; m.result = 'B';
         } else {
-          m.aScore = 1;
-          m.bScore = 1;
-          m.dScore = 1;
-          m.result = 'DRAW';
+          m.aScore = 1; m.bScore = 1; m.dScore = 1; m.result = 'DRAW';
         }
       }
 
@@ -1659,7 +1647,6 @@
       const fighters = state.roster.filter(f => f.status === 'active' && f.conference === conf);
       if (fighters.length === 0 || state.scheduleMatches.length === 0) return statusMap;
 
-      // Count remaining scheduled games per fighter
       const remMap = {};
       for (const f of fighters) remMap[f.id] = 0;
       for (const m of state.scheduleMatches) {
@@ -1693,7 +1680,6 @@
       const currentSeeds = getConferencePlayoffSeeds(conf);
       const seedIds = currentSeeds.map(s => s.fighter.id);
 
-      // Division winner clinch (strictly ahead of all other fighters in the same division)
       for (const div of DIVISIONS) {
         const divMembers = fighters.filter(f => f.division === div);
         if (divMembers.length === 0) continue;
@@ -1708,9 +1694,6 @@
         }
       }
 
-      // Playoff berth clinch:
-      // Clinched if already a division winner OR if fighter's worst possible % beats enough teams that at most 2 non-division-winners can pass them
-      // (or strictly ahead of at least 9 conference teams, leaving them in the top 7 overall)
       const allConfGamesDone = fighters.every(f => info[f.id].rem === 0);
       for (const f of fighters) {
         const me = info[f.id];
@@ -1726,7 +1709,6 @@
         }
       }
 
-      // #1 seed clinch: must be a division winner (or clinched) and strictly ahead of every other fighter in the conference
       for (const f of fighters) {
         const me = info[f.id];
         if (!me.divClinched) continue;
@@ -1737,7 +1719,6 @@
         }
       }
 
-      // Eliminated: cannot mathematically win their division AND at least 7 other fighters in the conference already have a higher minPct than their maxPct
       for (const f of fighters) {
         const me = info[f.id];
         if (me.playoffClinched || me.divClinched || me.rec.total === 0) continue;
@@ -1748,8 +1729,7 @@
         if (!canWinDiv && strictlyAheadCount >= 7) {
           me.eliminated = true;
         }
-        // If season is completely finished, anyone outside top 7 seeds is eliminated
-        if (me.rem === 0 && confOthers.every(o => info[o.id].rem === 0) && !seedIds.includes(f.id)) {
+        if (me.rem === 0 && confOthers.every(o => o.rem === 0) && !seedIds.includes(f.id)) {
           me.eliminated = true;
         }
       }
@@ -1769,7 +1749,6 @@
       const container = document.getElementById('standingsContainer');
       if (!container) return;
 
-      // Pre-calculate base records so SOS and SOV can reference opponent win percentages
       const recMap = {};
       for (const f of state.roster) {
         if (f.status === 'active') {
@@ -1784,27 +1763,15 @@
         for (const m of state.scheduleMatches) {
           let oppId = null;
           let wonMatch = false;
-          if (m.aId === fighterId) {
-            oppId = m.bId;
-            wonMatch = m.result === 'A';
-          } else if (m.bId === fighterId) {
-            oppId = m.aId;
-            wonMatch = m.result === 'B';
-          }
+          if (m.aId === fighterId) { oppId = m.bId; wonMatch = m.result === 'A'; }
+          else if (m.bId === fighterId) { oppId = m.aId; wonMatch = m.result === 'B'; }
           if (!oppId) continue;
 
           const oppRec = recMap[oppId];
           if (!oppRec) continue;
 
-          sosW += oppRec.w;
-          sosL += oppRec.l;
-          sosD += oppRec.d;
-
-          if (wonMatch) {
-            sovW += oppRec.w;
-            sovL += oppRec.l;
-            sovD += oppRec.d;
-          }
+          sosW += oppRec.w; sosL += oppRec.l; sosD += oppRec.d;
+          if (wonMatch) { sovW += oppRec.w; sovL += oppRec.l; sovD += oppRec.d; }
         }
 
         return {
@@ -1911,7 +1878,6 @@
     }
 
     function renderDivisions() {
-      // Update conference filter pill styling
       const btnAll = document.getElementById('confFilterAll');
       const btnHado = document.getElementById('confFilterHado');
       const btnShad = document.getElementById('confFilterShadowloo');
@@ -1925,7 +1891,6 @@
         ? 'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition bg-gradient-to-r from-rose-500 to-purple-600 text-white'
         : 'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition text-slate-400 hover:text-rose-300';
 
-      // Unassigned Active Tray
       const unassigned = state.roster.filter(f => f.status === 'active' && (!f.conference || !f.division));
       const tray = document.getElementById('unassignedTray');
       if (unassigned.length > 0) {
@@ -1940,7 +1905,6 @@
         tray.classList.add('hidden');
       }
 
-      // Render Conferences & Divisions
       const visibleConfs = state.confFilter === 'ALL' ? CONFERENCES : [state.confFilter];
       const container = document.getElementById('conferencesContainer');
       container.innerHTML = visibleConfs.map(conf => {
@@ -2002,7 +1966,6 @@
       const activeList = state.roster.filter(f => f.status === 'active');
       const reserveList = state.roster.filter(f => f.status === 'reserve');
 
-      // Update Counters
       const activeCountText = document.getElementById('activeCountText');
       const reserveCountText = document.getElementById('reserveCountText');
       const tabActiveBadge = document.getElementById('tabActiveBadge');
@@ -2012,7 +1975,6 @@
       if (tabActiveBadge) tabActiveBadge.textContent = activeList.length;
       if (tabReserveBadge) tabReserveBadge.textContent = reserveList.length;
 
-      // Toggle Main View (Roster vs Divisions vs Schedule vs Standings)
       const rosterView = document.getElementById('rosterView');
       const divisionsView = document.getElementById('divisionsView');
       const scheduleView = document.getElementById('scheduleView');
@@ -2020,6 +1982,7 @@
       const pictureView = document.getElementById('pictureView');
       const playoffsView = document.getElementById('playoffsView');
       const statsView = document.getElementById('statsView');
+      const rankingsView = document.getElementById('rankingsView');
       const champsView = document.getElementById('champsView');
       const mainNavRoster = document.getElementById('mainNavRoster');
       const mainNavDivisions = document.getElementById('mainNavDivisions');
@@ -2028,6 +1991,7 @@
       const mainNavPicture = document.getElementById('mainNavPicture');
       const mainNavPlayoffs = document.getElementById('mainNavPlayoffs');
       const mainNavStats = document.getElementById('mainNavStats');
+      const mainNavRankings = document.getElementById('mainNavRankings');
       const mainNavChamps = document.getElementById('mainNavChamps');
 
       const navInactive = 'w-full py-2 px-2 rounded-lg text-xs sm:text-sm font-bold tracking-wide transition-all border border-white/10 bg-surface text-slate-400 hover:text-white flex items-center justify-center gap-1.5';
@@ -2042,6 +2006,7 @@
       if (pictureView) pictureView.classList.add('hidden');
       if (playoffsView) playoffsView.classList.add('hidden');
       if (statsView) statsView.classList.add('hidden');
+      if (rankingsView) rankingsView.classList.add('hidden');
       if (champsView) champsView.classList.add('hidden');
       mainNavRoster.className = navInactive;
       mainNavDivisions.className = navInactive;
@@ -2050,6 +2015,7 @@
       if (mainNavPicture) mainNavPicture.className = navInactive;
       if (mainNavPlayoffs) mainNavPlayoffs.className = navInactive;
       if (mainNavStats) mainNavStats.className = navInactive;
+      if (mainNavRankings) mainNavRankings.className = navInactive;
       if (mainNavChamps) mainNavChamps.className = navChampsInactive;
 
       if (state.mainView === 'roster') {
@@ -2091,6 +2057,12 @@
         document.getElementById('swapBanner').classList.add('hidden');
         renderStats();
         return;
+      } else if (state.mainView === 'rankings') {
+        if (rankingsView) rankingsView.classList.remove('hidden');
+        if (mainNavRankings) mainNavRankings.className = navActive;
+        document.getElementById('swapBanner').classList.add('hidden');
+        renderRankings();
+        return;
       } else if (state.mainView === 'champs') {
         if (champsView) champsView.classList.remove('hidden');
         if (mainNavChamps) mainNavChamps.className = navChampsActive;
@@ -2099,7 +2071,6 @@
         return;
       }
 
-      // Render Roster View
       const tabActive = document.getElementById('tabActive');
       const tabReserve = document.getElementById('tabReserve');
       if (tabActive && tabReserve) {
@@ -2164,7 +2135,6 @@
         }).join('');
       }
 
-      // Swap Banner
       const swapBanner = document.getElementById('swapBanner');
       const selected = state.selectedId ? getFighterById(state.selectedId) : null;
       if (selected) {
@@ -2214,13 +2184,11 @@
     }
 
     function getDivisionPairings(yearIdx) {
-      // 3-year cycle for inter-conference pairings
       const interSets = [
         { North: 'South', South: 'North', East: 'West', West: 'East' },
         { North: 'East', East: 'North', South: 'West', West: 'South' },
         { North: 'West', West: 'North', South: 'East', East: 'South' },
       ];
-      // 4-year cycle for intra-conference pairings (LCM(3,4) = 12 years)
       const intra4Sets = [
         { North: 'North', South: 'South', East: 'East', West: 'West' },
         { North: 'South', South: 'East', East: 'West', West: 'North' },
@@ -2243,7 +2211,6 @@
     window.changeSeasonYear = function (val) {
       const newYear = parseInt(val, 10) || 0;
       const oldYear = state.seasonYear;
-      // Save current year before switching
       state.schedulesByYear[oldYear] = state.scheduleMatches;
       state.playoffsByYear[oldYear] = state.playoffResults;
 
@@ -2252,7 +2219,6 @@
       state.playoffResults = state.playoffsByYear[newYear] || {};
       lastCelebratedChampId = null;
 
-      // Auto re-seed divisions from previous season if advancing into an empty season
       if (newYear === oldYear + 1 && state.scheduleMatches.length === 0) {
         const prev = state.schedulesByYear[oldYear];
         if (Array.isArray(prev) && prev.some(m => !!m.result)) {
@@ -2293,7 +2259,7 @@
         bId: b.id,
         aName: a.name,
         bName: b.name,
-        type, // 'DIV' | 'INTER' | 'INTRA'
+        type,
         detail,
         week: null,
       });
@@ -2307,13 +2273,10 @@
         return copy;
       };
 
-      // Build 17 perfect-matching rounds (each round has 16 matches, 32 unique fighters)
       const divRounds = [];
       const interRounds = [];
       const intraRounds = [];
 
-      // 1. Divisional: 6 rounds (double round-robin inside every 4-fighter division)
-      // Circle-method pairings for indices [0,1,2,3]
       const rrRounds = [
         [[0, 1], [2, 3]],
         [[0, 2], [1, 3]],
@@ -2338,7 +2301,6 @@
         }
       }
 
-      // 2. Inter-Conference (same conference): 4 rounds (division vs paired division) + 2 same-seed rounds
       for (let shift = 0; shift < 4; shift++) {
         const round = [];
         for (const conf of CONFERENCES) {
@@ -2358,16 +2320,13 @@
         interRounds.push(round);
       }
 
-      // 2 same-seed rounds inside each conference using the remaining 2 divisions
-      // Partition DIVISIONS into 2 pairs that are NOT interPairs
       const remDivs = [...DIVISIONS];
       const remPairsA = [];
       const remPairsB = [];
-      // For each division, find the 2 divisions that are neither itself nor interPairs[div]
       const others = (d) => DIVISIONS.filter(x => x !== d && x !== interPairs[d]);
       const d0 = remDivs[0];
       const [o1, o2] = others(d0);
-      const d3 = DIVISIONS.find(x => x !== d0 && x !== o1 && x !== o2); // interPairs[d0]
+      const d3 = DIVISIONS.find(x => x !== d0 && x !== o1 && x !== o2);
       remPairsA.push([d0, o1], [d3, o2]);
       remPairsB.push([d0, o2], [d3, o1]);
 
@@ -2383,7 +2342,6 @@
         interRounds.push(round);
       }
 
-      // 3. Intra-Conference (opposite conference): 4 rounds + 1 cross-seed round
       for (let shift = 0; shift < 4; shift++) {
         const round = [];
         for (const d1 of DIVISIONS) {
@@ -2406,12 +2364,11 @@
       }
       intraRounds.push(crossSeedRound);
 
-      // Shuffle each pool, lock 1 Divisional round as Week 17, and interleave Weeks 1..16
       const sDiv = shuffle(divRounds);
       const sInter = shuffle(interRounds);
       const sIntra = shuffle(intraRounds);
 
-      const week17Round = sDiv.pop(); // 1 pure Divisional round for Week 17
+      const week17Round = sDiv.pop();
       const orderedWeeks1to16 = [
         sDiv[0], sInter[0], sIntra[0], sInter[1],
         sDiv[1], sIntra[1], sInter[2], sDiv[2],
@@ -2421,16 +2378,10 @@
 
       orderedWeeks1to16.forEach((round, idx) => {
         const weekNum = idx + 1;
-        round.forEach(m => {
-          m.week = weekNum;
-          matches.push(m);
-        });
+        round.forEach(m => { m.week = weekNum; matches.push(m); });
       });
 
-      week17Round.forEach(m => {
-        m.week = 17;
-        matches.push(m);
-      });
+      week17Round.forEach(m => { m.week = 17; matches.push(m); });
 
       state.scheduleMatches = matches;
       saveSchedule();
@@ -2466,7 +2417,6 @@
       empty.classList.add('hidden');
       content.classList.remove('hidden');
 
-      // Mode buttons styling
       const btnW = document.getElementById('schedModeWeek');
       const btnF = document.getElementById('schedModeFighter');
       const btnM = document.getElementById('schedModeAll');
@@ -2476,7 +2426,6 @@
       btnF.className = state.scheduleMode === 'fighter' ? activeModeCls : inactiveModeCls;
       btnM.className = state.scheduleMode === 'matrix' ? activeModeCls : inactiveModeCls;
 
-      // Populate Week Select Dropdown
       const weekSelect = document.getElementById('scheduleWeekSelect');
       weekSelect.classList.toggle('hidden', state.scheduleMode !== 'week');
       weekSelect.innerHTML = Array.from({ length: 17 }, (_, i) => {
@@ -2485,7 +2434,6 @@
         return `<option value="${w}" ${w === state.scheduleWeek ? 'selected' : ''} class="bg-charcoal">${label}</option>`;
       }).join('');
 
-      // Populate Fighter Select Dropdown
       const select = document.getElementById('scheduleFighterSelect');
       const actives = state.roster.filter(f => f.status === 'active').sort((a, b) => a.name.localeCompare(b.name));
       select.classList.toggle('hidden', state.scheduleMode !== 'fighter');
@@ -2710,7 +2658,6 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === 'object') {
-            // Detect per-year format (numeric keys '0'..'11') vs legacy flat format
             const keys = Object.keys(parsed);
             const isPerYear = keys.length === 0 || keys.every(k => /^\d+$/.test(k));
             if (isPerYear) {
@@ -2901,7 +2848,6 @@
 
       if (side === 'A') aScore = Math.max(0, Math.min(4, aScore + delta));
       if (side === 'B') bScore = Math.max(0, Math.min(4, bScore + delta));
-      // No ties allowed in FT4 playoffs
       if (aScore === 4 && bScore === 4) {
         if (side === 'A') bScore = 3;
         else aScore = 3;
@@ -3172,7 +3118,6 @@
               </div>
             </div>
 
-            <!-- Clinched & Eliminated Summary -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/10">
               <div>
                 <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1.5">Clinched Playoff Spot (${clinchedList.length})</p>
@@ -3320,24 +3265,21 @@
         const seeds = getConferencePlayoffSeeds(conf);
         const bySeed = (n) => seeds.find(s => s.seed === n) || null;
 
-        // Round 1: Wild Card (#1 Bye)
         const s1 = bySeed(1);
         const wc1 = getPlayoffEntry(`${conf}-WC1`, bySeed(2), bySeed(7));
         const wc2 = getPlayoffEntry(`${conf}-WC2`, bySeed(3), bySeed(6));
         const wc3 = getPlayoffEntry(`${conf}-WC3`, bySeed(4), bySeed(5));
 
-        // Round 2: Divisional Round (Dynamic reseeding: #1 vs lowest remaining seed)
         const wcWinners = [wc1.winner, wc2.winner, wc3.winner].filter(Boolean).sort((a, b) => a.seed - b.seed);
         let div1A = s1, div1B = null, div2A = null, div2B = null;
         if (wcWinners.length === 3) {
-          div1B = wcWinners[2]; // Lowest remaining seed plays #1
+          div1B = wcWinners[2];
           div2A = wcWinners[0];
           div2B = wcWinners[1];
         }
         const div1 = getPlayoffEntry(`${conf}-DIV1`, div1A, div1B);
         const div2 = getPlayoffEntry(`${conf}-DIV2`, div2A, div2B);
 
-        // Round 3: Conference Championship (higher seed listed first)
         const confPair = [div1.winner, div2.winner].filter(Boolean).sort((a, b) => a.seed - b.seed);
         const ccA = confPair.length === 2 ? confPair[0] : null;
         const ccB = confPair.length === 2 ? confPair[1] : null;
@@ -3352,7 +3294,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-              <!-- Wild Card -->
               <div class="space-y-2.5">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Round 1: Wild Card</p>
                 <div class="rounded-xl bg-charcoal/70 border ${st.border} px-3 py-2 flex items-center justify-between">
@@ -3364,14 +3305,12 @@
                 ${renderPlayoffMatchCard('#4 vs #5', `${conf}-WC3`, bySeed(4), bySeed(5), st.border)}
               </div>
 
-              <!-- Divisional -->
               <div class="space-y-2.5">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Round 2: Divisional</p>
                 ${renderPlayoffMatchCard('#1 vs Lowest Seed', `${conf}-DIV1`, div1A, div1B, st.border)}
                 ${renderPlayoffMatchCard('Divisional Matchup 2', `${conf}-DIV2`, div2A, div2B, st.border)}
               </div>
 
-              <!-- Conference Championship -->
               <div class="space-y-2.5">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Round 3: Conference Final</p>
                 ${renderPlayoffMatchCard(`${conf} Championship`, `${conf}-CC`, ccA, ccB, st.border)}
@@ -3405,6 +3344,199 @@
     }
 
     // ==================== ALL-TIME STATS & HEAD-TO-HEAD MODULE ====================
+    window.setRankingsMode = function (mode) {
+      state.rankingsMode = mode;
+      if (mode === 'yearly' && ['divTitles', 'playoffApps', 'confTitles', 'bowls'].includes(state.rankingsSort)) {
+        state.rankingsSort = 'pct';
+        state.rankingsDir = 'desc';
+      }
+      renderRankings();
+    };
+
+    window.setRankingsSort = function (key) {
+      if (state.rankingsSort === key) {
+        state.rankingsDir = state.rankingsDir === 'desc' ? 'asc' : 'desc';
+      } else {
+        state.rankingsSort = key;
+        state.rankingsDir = 'desc';
+      }
+      renderRankings();
+    };
+
+    function computeYearlyRankings() {
+      const recMap = {};
+      const sweepMap = {};
+      for (const f of state.roster) {
+        if (f.status === 'active') {
+          recMap[f.id] = getFighterRecord(f.id);
+          sweepMap[f.id] = 0;
+        }
+      }
+
+      for (const m of state.scheduleMatches) {
+        if (!m.result) continue;
+        const aSc = Number.isInteger(m.aScore) ? m.aScore : (m.result === 'A' ? 2 : m.result === 'DRAW' ? 1 : 0);
+        const bSc = Number.isInteger(m.bScore) ? m.bScore : (m.result === 'B' ? 2 : m.result === 'DRAW' ? 1 : 0);
+        const dSc = Number.isInteger(m.dScore) ? m.dScore : (m.result === 'DRAW' ? 1 : 0);
+        if (m.result === 'A' && aSc === 2 && bSc === 0 && dSc === 0 && sweepMap[m.aId] !== undefined) sweepMap[m.aId]++;
+        if (m.result === 'B' && bSc === 2 && aSc === 0 && dSc === 0 && sweepMap[m.bId] !== undefined) sweepMap[m.bId]++;
+      }
+
+      const rows = [];
+      for (const f of state.roster) {
+        if (f.status !== 'active') continue;
+        const rec = recMap[f.id] || getFighterRecord(f.id);
+        let sosW = 0, sosL = 0, sosD = 0;
+        let sovW = 0, sovL = 0, sovD = 0;
+        for (const m of state.scheduleMatches) {
+          let oppId = null;
+          let wonMatch = false;
+          if (m.aId === f.id) { oppId = m.bId; wonMatch = m.result === 'A'; }
+          else if (m.bId === f.id) { oppId = m.aId; wonMatch = m.result === 'B'; }
+          if (!oppId || !recMap[oppId]) continue;
+          const oppRec = recMap[oppId];
+          sosW += oppRec.w; sosL += oppRec.l; sosD += oppRec.d;
+          if (wonMatch) { sovW += oppRec.w; sovL += oppRec.l; sovD += oppRec.d; }
+        }
+        rows.push({
+          fighter: f,
+          w: rec.w,
+          setW: rec.setW,
+          pctNum: pctNum(rec.w, rec.l, rec.d),
+          pct: formatWinPct(rec.w, rec.l, rec.d),
+          setPctNum: pctNum(rec.setW, rec.setL, rec.setD),
+          setPct: formatWinPct(rec.setW, rec.setL, rec.setD),
+          sweeps: sweepMap[f.id] || 0,
+          sosNum: pctNum(sosW, sosL, sosD),
+          sos: formatWinPct(sosW, sosL, sosD),
+          sovNum: pctNum(sovW, sovL, sovD),
+          sov: formatWinPct(sovW, sovL, sovD),
+        });
+      }
+      return rows;
+    }
+
+    function renderRankings() {
+      const container = document.getElementById('rankingsContainer');
+      const btnY = document.getElementById('rankingsModeYearly');
+      const btnC = document.getElementById('rankingsModeCareer');
+      const yNum = document.getElementById('rankingsYearNum');
+      if (!container) return;
+      if (yNum) yNum.textContent = state.seasonYear + 1;
+
+      const activeBtn = 'px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition bg-neonCyan text-black';
+      const inactiveBtn = 'px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition text-slate-400 hover:text-white';
+      btnY.className = state.rankingsMode === 'yearly' ? activeBtn : inactiveBtn;
+      btnC.className = state.rankingsMode === 'career' ? activeBtn : inactiveBtn;
+
+      const isCareer = state.rankingsMode === 'career';
+      let rows = [];
+
+      if (!isCareer) {
+        rows = computeYearlyRankings();
+      } else {
+        const allStats = computeAllTimeStats();
+        rows = Object.values(allStats).map(s => ({
+          fighter: s.fighter,
+          w: s.w,
+          setW: s.setW,
+          pctNum: pctNum(s.w, s.l, s.d),
+          pct: formatWinPct(s.w, s.l, s.d),
+          setPctNum: pctNum(s.setW, s.setL, s.setD),
+          setPct: formatWinPct(s.setW, s.setL, s.setD),
+          sweeps: s.sweeps || 0,
+          sosNum: pctNum(s.sosW || 0, s.sosL || 0, s.sosD || 0),
+          sos: formatWinPct(s.sosW || 0, s.sosL || 0, s.sosD || 0),
+          sovNum: pctNum(s.sovW || 0, s.sovL || 0, s.sovD || 0),
+          sov: formatWinPct(s.sovW || 0, s.sovL || 0, s.sovD || 0),
+          divTitles: s.divTitles || 0,
+          playoffApps: s.playoffApps || 0,
+          confTitles: s.confTitles || 0,
+          bowls: s.bowls || 0,
+        }));
+      }
+
+      const sortKeyMap = {
+        w: 'w',
+        setW: 'setW',
+        pct: 'pctNum',
+        setPct: 'setPctNum',
+        sweeps: 'sweeps',
+        sos: 'sosNum',
+        sov: 'sovNum',
+        divTitles: 'divTitles',
+        playoffApps: 'playoffApps',
+        confTitles: 'confTitles',
+        bowls: 'bowls',
+      };
+      const field = sortKeyMap[state.rankingsSort] || 'pctNum';
+      const dir = state.rankingsDir === 'asc' ? 1 : -1;
+
+      rows.sort((a, b) => {
+        const va = a[field] ?? 0;
+        const vb = b[field] ?? 0;
+        if (vb !== va) return (va - vb) * dir;
+        if (b.pctNum !== a.pctNum) return b.pctNum - a.pctNum;
+        if (b.w !== a.w) return b.w - a.w;
+        return a.fighter.name.localeCompare(b.fighter.name);
+      });
+
+      const th = (key, label) => {
+        const active = state.rankingsSort === key;
+        const arrow = active ? (state.rankingsDir === 'desc' ? ' ▼' : ' ▲') : '';
+        return `<th onclick="setRankingsSort('${key}')" class="py-2.5 px-2 text-center cursor-pointer select-none whitespace-nowrap hover:text-white transition ${active ? 'text-neonCyan' : ''}">${label}${arrow}</th>`;
+      };
+
+      const bodyRows = rows.map((r, idx) => `
+        <tr class="border-t border-white/5 hover:bg-surfaceHover/60 transition">
+          <td class="py-2.5 pl-3 pr-2 text-xs font-bold text-slate-500">${idx + 1}</td>
+          <td class="py-2.5 px-2 font-arcade text-base font-bold text-white whitespace-nowrap">${r.fighter.name}</td>
+          <td class="py-2.5 px-2 text-center text-xs font-bold text-emerald-400">${r.w}</td>
+          <td class="py-2.5 px-2 text-center text-xs font-bold text-slate-200">${r.setW}</td>
+          <td class="py-2.5 px-2 text-center text-xs font-bold text-neonCyan">${r.pct}</td>
+          <td class="py-2.5 px-2 text-center text-xs font-semibold text-cyan-300">${r.setPct}</td>
+          <td class="py-2.5 px-2 text-center text-xs font-bold text-pink-300">${r.sweeps}</td>
+          <td class="py-2.5 px-2 text-center text-[11px] font-semibold text-amber-300">${r.sos}</td>
+          <td class="py-2.5 px-2 text-center text-[11px] font-semibold text-emerald-300">${r.sov}</td>
+          ${isCareer ? `
+            <td class="py-2.5 px-2 text-center text-xs font-bold text-emerald-300">${r.divTitles || '-'}</td>
+            <td class="py-2.5 px-2 text-center text-xs font-semibold text-slate-300">${r.playoffApps || '-'}</td>
+            <td class="py-2.5 px-2 text-center text-xs font-bold text-purple-300">${r.confTitles || '-'}</td>
+            <td class="py-2.5 pl-2 pr-3 text-center text-xs font-bold text-neonAmber">${r.bowls ? `🏆 ${r.bowls}` : '-'}</td>
+          ` : ''}
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="rounded-2xl bg-surface border border-white/10 overflow-hidden shadow-lg">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-charcoal/50">
+                  <th class="py-2.5 pl-3 pr-2">#</th>
+                  <th class="py-2.5 px-2">Fighter</th>
+                  ${th('w', 'Wins')}
+                  ${th('setW', 'Set W')}
+                  ${th('pct', 'Win %')}
+                  ${th('setPct', 'Set %')}
+                  ${th('sweeps', '2-0 Sweeps')}
+                  ${th('sos', 'SOS')}
+                  ${th('sov', 'SOV')}
+                  ${isCareer ? `
+                    ${th('divTitles', 'Div')}
+                    ${th('playoffApps', 'PO')}
+                    ${th('confTitles', 'Conf')}
+                    ${th('bowls', 'Bowls')}
+                  ` : ''}
+                </tr>
+              </thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     window.setStatsMode = function (mode) {
       state.statsMode = mode;
       renderStats();
@@ -3416,7 +3548,6 @@
     };
 
     function computeAllTimeStats() {
-      // Ensure current year's live data is synced into the maps
       state.schedulesByYear[state.seasonYear] = state.scheduleMatches;
       state.playoffsByYear[state.seasonYear] = state.playoffResults;
 
@@ -3426,11 +3557,13 @@
           fighter: f,
           w: 0, l: 0, d: 0,
           setW: 0, setL: 0, setD: 0,
+          sweeps: 0,
+          sosW: 0, sosL: 0, sosD: 0,
+          sovW: 0, sovL: 0, sovD: 0,
           divTitles: 0,
           confTitles: 0,
           bowls: 0,
           playoffApps: 0,
-          // Split records by opponent type & matchup type
           vsWin: { w: 0, l: 0, d: 0 },
           vsLose: { w: 0, l: 0, d: 0 },
           vsPlayoff: { w: 0, l: 0, d: 0 },
@@ -3438,7 +3571,7 @@
           interRec: { w: 0, l: 0, d: 0 },
           intraRec: { w: 0, l: 0, d: 0 },
           poRec: { w: 0, l: 0, d: 0 },
-          h2h: {}, // { oppId: { w, l, d, setW, setL, setD } }
+          h2h: {},
         };
       }
 
@@ -3452,7 +3585,7 @@
         else bucket.d++;
       };
 
-      const yearKeys = Array.from({ length: 12 }, (_, i) => i);
+      const yearKeys = Array.from({ length: TOTAL_YEARS }, (_, i) => i);
       for (const y of yearKeys) {
         const yMatches = state.schedulesByYear[y];
         if (!Array.isArray(yMatches) || yMatches.length === 0) continue;
@@ -3461,7 +3594,6 @@
         state.scheduleMatches = yMatches;
         state.playoffResults = yPlayoffs;
 
-        // Build season records & playoff-team set for this year's splits
         const seasonRecMap = {};
         for (const f of state.roster) {
           if (f.status === 'active') seasonRecMap[f.id] = getFighterRecord(f.id);
@@ -3474,7 +3606,6 @@
           }
         }
 
-        // Accumulate regular season W-L-D, Sets, Splits, and H2H
         for (const m of yMatches) {
           if (!m.result) continue;
           const a = stats[m.aId];
@@ -3492,6 +3623,11 @@
             const outA = m.result === 'A' ? 'W' : m.result === 'B' ? 'L' : 'D';
             addSplit(a, outA);
             a.setW += aSc; a.setL += bSc; a.setD += dSc;
+            if (m.result === 'A' && aSc === 2 && bSc === 0 && dSc === 0) a.sweeps++;
+            if (oppARec) {
+              a.sosW += oppARec.w; a.sosL += oppARec.l; a.sosD += oppARec.d;
+              if (outA === 'W') { a.sovW += oppARec.w; a.sovL += oppARec.l; a.sovD += oppARec.d; }
+            }
             if (m.type === 'DIV') addSplit(a.divRec, outA);
             else if (m.type === 'INTER') addSplit(a.interRec, outA);
             else if (m.type === 'INTRA') addSplit(a.intraRec, outA);
@@ -3507,6 +3643,11 @@
             const outB = m.result === 'B' ? 'W' : m.result === 'A' ? 'L' : 'D';
             addSplit(b, outB);
             b.setW += bSc; b.setL += aSc; b.setD += dSc;
+            if (m.result === 'B' && bSc === 2 && aSc === 0 && dSc === 0) b.sweeps++;
+            if (oppBRec) {
+              b.sosW += oppBRec.w; b.sosL += oppBRec.l; b.sosD += oppBRec.d;
+              if (outB === 'W') { b.sovW += oppBRec.w; b.sovL += oppBRec.l; b.sovD += oppBRec.d; }
+            }
             if (m.type === 'DIV') addSplit(b.divRec, outB);
             else if (m.type === 'INTER') addSplit(b.interRec, outB);
             else if (m.type === 'INTRA') addSplit(b.intraRec, outB);
@@ -3520,7 +3661,6 @@
           }
         }
 
-        // Only award titles, playoff appearances & playoff series records for completed seasons
         if (allDone) {
           const recordPlayoffSeries = (entry, aSeed, bSeed) => {
             if (!entry || !entry.winner || !aSeed || !bSeed) return;
@@ -3577,7 +3717,6 @@
         }
       }
 
-      // Restore active year pointers
       state.scheduleMatches = prevMatches;
       state.playoffResults = prevPlayoffs;
       return stats;
@@ -3721,7 +3860,6 @@
               </div>
             </div>
 
-            <!-- Opponent & Matchup Splits -->
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-2 border-t border-white/10">
               ${splitCard('vs Winning (.500+)', me.vsWin, 'text-emerald-400')}
               ${splitCard('vs Losing (.499-)', me.vsLose, 'text-rose-400')}
@@ -3747,7 +3885,6 @@
       const container = document.getElementById('champsContainer');
       if (!container) return;
 
-      // Keep current year synced
       state.schedulesByYear[state.seasonYear] = state.scheduleMatches;
       state.playoffsByYear[state.seasonYear] = state.playoffResults;
 
@@ -3755,7 +3892,7 @@
       const prevPlayoffs = state.playoffResults;
 
       const champsList = [];
-      for (let y = 0; y < 12; y++) {
+      for (let y = 0; y < TOTAL_YEARS; y++) {
         const yMatches = state.schedulesByYear[y];
         if (!Array.isArray(yMatches) || yMatches.length === 0) continue;
         if (!yMatches.every(m => !!m.result)) continue;
@@ -3801,7 +3938,6 @@
         }
       }
 
-      // Restore active year pointers
       state.scheduleMatches = prevMatches;
       state.playoffResults = prevPlayoffs;
 
@@ -3868,7 +4004,6 @@
         return;
       }
 
-      // Perform 1-for-1 swap between Active and Reserve
       const activeF = first.status === 'active' ? first : fighter;
       const reserveF = first.status === 'reserve' ? first : fighter;
 
@@ -4135,10 +4270,86 @@
       renderDivisions();
     };
 
+    // Populate 60-Year Season Dropdown (5 full 12-year scheduling loops)
+    function populateSeasonYearSelect() {
+      const sel = document.getElementById('seasonYearSelect');
+      if (!sel) return;
+      sel.innerHTML = Array.from({ length: TOTAL_YEARS }, (_, i) => {
+        const cycle = Math.floor(i / 12) + 1;
+        return `<option value="${i}" ${i === state.seasonYear ? 'selected' : ''} class="bg-charcoal">Year ${i + 1} (C${cycle})</option>`;
+      }).join('');
+    }
+
+    // Export / Import full 60-year league JSON backup
+    window.exportLeagueData = function () {
+      state.schedulesByYear[state.seasonYear] = state.scheduleMatches;
+      state.playoffsByYear[state.seasonYear] = state.playoffResults;
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        seasonYear: state.seasonYear,
+        roster: state.roster,
+        schedulesByYear: state.schedulesByYear,
+        playoffsByYear: state.playoffsByYear,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sf6-season-backup-y${state.seasonYear + 1}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Exported league backup JSON!', 'cyan');
+    };
+
+    window.importLeagueData = function (event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || !Array.isArray(data.roster)) {
+            showToast('Invalid backup file format', 'amber');
+            return;
+          }
+          state.roster = data.roster;
+          state.schedulesByYear = (data.schedulesByYear && typeof data.schedulesByYear === 'object') ? data.schedulesByYear : {};
+          state.playoffsByYear = (data.playoffsByYear && typeof data.playoffsByYear === 'object') ? data.playoffsByYear : {};
+          state.seasonYear = Number.isInteger(data.seasonYear) ? Math.max(0, Math.min(TOTAL_YEARS - 1, data.seasonYear)) : 0;
+          state.scheduleMatches = Array.isArray(state.schedulesByYear[state.seasonYear]) ? state.schedulesByYear[state.seasonYear] : [];
+          state.playoffResults = state.playoffsByYear[state.seasonYear] || {};
+          lastCelebratedChampId = null;
+          saveRoster();
+          saveSchedule();
+          savePlayoffs();
+          populateSeasonYearSelect();
+          render();
+          showToast('League backup restored!', 'cyan');
+        } catch (err) {
+          console.warn('Import failed:', err);
+          showToast('Could not read backup JSON', 'amber');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // Search input listener
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+      render();
+    });
+
     // Boot
     loadRoster();
     loadSchedule();
     loadPlayoffs();
+    populateSeasonYearSelect();
     render();
   </script>
 </body>
